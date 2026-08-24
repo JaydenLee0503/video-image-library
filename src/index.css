@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Everything visual in the app pulls from here — if a colour or
+   a shadow is written inline somewhere else, it's a bug.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Palette. Nothing is pure white or pure black. */
+  --color-paper: #f2e9d0;
+  --color-paper-2: #eae0c4;
+  --color-paper-3: #dccfae;
+  --color-ink: #14110f;
+  --color-rule: #9fb4d8;
+  --color-riso-red: #e8452f;
+  --color-pen-blue: #2b4cb3;
+  --color-highlight: #f5e663;
+  --color-mint: #7fd1c1;
+
+  /* Type. Three roles, no improvising a fourth later. */
+  --font-display: 'Press Start 2P', ui-monospace, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+
+  /* Press Start 2P is a bitmap face: sizes stay on multiples of 4. */
+  --text-display-xs: 10px;
+  --text-display-xs--line-height: 1.8;
+  --text-display-xs--letter-spacing: 0.12em;
+  --text-display-sm: 12px;
+  --text-display-sm--line-height: 1.7;
+  --text-display-sm--letter-spacing: 0.1em;
+  --text-display-md: 16px;
+  --text-display-md--line-height: 1.6;
+  --text-display-md--letter-spacing: 0.08em;
+  --text-display-lg: 20px;
+  --text-display-lg--line-height: 1.6;
+  --text-display-lg--letter-spacing: 0.06em;
+
+  --text-body-xs: 12px;
+  --text-body-xs--line-height: 1.5;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 1.55;
+  --text-body: 14px;
+  --text-body--line-height: 1.6;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.65;
+
+  --text-hand: 20px;
+  --text-hand--line-height: 1.2;
+  --text-hand-lg: 26px;
+  --text-hand-lg--line-height: 1.15;
+
+  /* Hard offsets only. Never blurred, never alpha. */
+  --shadow-hard-sm: 2px 2px 0 var(--color-ink);
+  --shadow-hard: 4px 4px 0 var(--color-ink);
+  --shadow-hard-lg: 6px 6px 0 var(--color-ink);
+
+  /* Radius is 0 or chunky. Nothing in between. */
+  --radius-chunk: 14px;
+
+  /* The baseline rhythm. Ruled lines sit on this pitch and every vertical
+     measurement on the notebook page is a multiple of it. */
+  --spacing-line: 28px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* Paper grain: a tiled turbulence patch multiplied over the page. Visible at
+     a glance, not muddy. Fixed so it doesn't swim while scrolling. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Focus is always visible and always on-theme. */
+  :focus-visible {
+    outline: 3px dashed var(--color-pen-blue);
+    outline-offset: 2px;
+  }
+
+  /* On riso-red and ink surfaces the blue ring loses contrast, so it gets a
+     paper-coloured halo underneath it. */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-paper);
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Interactive things physically depress. Used by every button, tab and chip. */
+  .press {
+    transition:
+      transform 90ms steps(2, end),
+      box-shadow 90ms steps(2, end);
+  }
+
+  .press:active {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  /* Skip link — parked off-screen until it takes focus. */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 60;
+  }
+
+  .skip-link:focus {
+    left: 8px;
+    top: 8px;
+  }
+}
+
+/* Motion is sparse and mechanical, and all of it is optional. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .press:active,
+  .press:hover {
+    transform: none;
+  }
+}
+
+@layer components {
+  /* Ruled paper. Locked to the same 28px pitch as --spacing-line so the rules,
+     the grain and the page padding all stay on one rhythm. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--spacing-line) - 1px),
+      color-mix(in srgb, var(--color-rule) 62%, transparent) calc(var(--spacing-line) - 1px),
+      color-mix(in srgb, var(--color-rule) 62%, transparent) var(--spacing-line)
+    );
+    background-position: 0 0;
+  }
+
+  /* A punched hole in the gutter: darker paper showing through an ink ring. */
+  .punch {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--color-paper-3);
+    border: 2px solid var(--color-ink);
+    box-shadow: inset -2px -2px 0 color-mix(in srgb, var(--color-ink) 22%, transparent);
+  }
+}
