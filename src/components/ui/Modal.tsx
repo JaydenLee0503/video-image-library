@@ -77,6 +77,10 @@ export function Modal({ open, onClose, title, children, onPrev, onNext, classNam
     [onClose, onPrev, onNext],
   )
 
+  // Open/close only. Kept apart from the key listener below because onPrev and
+  // onNext are usually inline arrows: rerunning this on every parent render
+  // would re-capture the restore target and pull focus back to the top of the
+  // panel each time the lightbox stepped to another asset.
   useEffect(() => {
     if (!open) return
 
@@ -86,16 +90,19 @@ export function Modal({ open, onClose, title, children, onPrev, onNext, classNam
     const firstFocusable = panel?.querySelector<HTMLElement>(FOCUSABLE)
     ;(firstFocusable ?? panel)?.focus()
 
-    document.addEventListener('keydown', handleKeyDown)
-
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = previousOverflow
       restoreRef.current?.focus()
     }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
   }, [open, handleKeyDown])
 
   if (!open) return null

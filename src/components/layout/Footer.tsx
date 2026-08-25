@@ -12,7 +12,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <ul className="flex list-none flex-col gap-2 p-0 font-mono text-body-sm sm:flex-row sm:gap-6">
+          <ul role="list" className="flex list-none flex-col gap-2 p-0 font-mono text-body-sm sm:flex-row sm:gap-6">
             <li>
               <Link to="/" className="text-pen-blue underline">Gallery</Link>
             </li>

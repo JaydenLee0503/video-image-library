@@ -6,11 +6,13 @@ import { Button } from '../components/ui/Button'
 import { NotFound } from './NotFound'
 import { filterAssets, getAssetById } from '../lib/assets'
 import { useCopy } from '../lib/useCopy'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function AssetDetailPage() {
   const { id } = useParams<{ id: string }>()
   const { copied, copy } = useCopy()
   const asset = id ? getAssetById(id) : undefined
+  useDocumentTitle(asset ? asset.title : 'Page not found')
 
   // Prev/next walk the library in its default order, so the arrows here match
   // what the gallery shows on a first visit.

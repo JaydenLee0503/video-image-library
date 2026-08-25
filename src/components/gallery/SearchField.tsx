@@ -34,7 +34,7 @@ export function SearchField({ value, onChange }: SearchFieldProps) {
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         placeholder="rusted robot, dusk, loop"
-        className="min-w-0 flex-1 border-0 border-b-2 border-ink bg-transparent px-1 pb-1 font-mono text-body text-ink placeholder:text-ink/45 focus:outline-none focus-visible:outline-none focus-visible:border-b-pen-blue"
+        className="min-w-0 flex-1 border-0 border-b-2 border-ink bg-transparent px-1 pb-1 font-mono text-body text-ink placeholder:text-ink/60"
       />
       {draft ? (
         <button

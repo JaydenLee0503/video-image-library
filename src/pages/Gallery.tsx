@@ -9,6 +9,7 @@ import { Lightbox } from '../components/asset/Lightbox'
 import { filterAssets, getTagsByFrequency } from '../lib/assets'
 import type { KindFilter, SortOrder } from '../lib/assets'
 import { formatCount } from '../lib/format'
+import { useDocumentTitle } from '../lib/useDocumentTitle'
 import type { Asset } from '../types/asset'
 
 function parseKind(raw: string | null): KindFilter {
@@ -23,6 +24,7 @@ function parseTags(raw: string | null): string[] {
 }
 
 export function Gallery() {
+  useDocumentTitle('Gallery')
   const [searchParams, setSearchParams] = useSearchParams()
   const [openId, setOpenId] = useState<string | null>(null)
 

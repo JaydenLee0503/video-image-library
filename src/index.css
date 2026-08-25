@@ -262,3 +262,30 @@
     border: 2px solid var(--color-ink);
   }
 }
+
+@layer components {
+  /* Ragged bottom edge for the 404 — a sheet ripped out of the pad. */
+  .torn {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 22px),
+      95% 100%,
+      90% calc(100% - 16px),
+      85% calc(100% - 4px),
+      79% calc(100% - 20px),
+      72% calc(100% - 6px),
+      66% calc(100% - 18px),
+      59% calc(100% - 2px),
+      52% calc(100% - 16px),
+      45% calc(100% - 5px),
+      38% calc(100% - 19px),
+      31% calc(100% - 7px),
+      24% calc(100% - 17px),
+      17% calc(100% - 3px),
+      10% calc(100% - 18px),
+      4% calc(100% - 8px),
+      0 calc(100% - 20px)
+    );
+  }
+}

@@ -100,7 +100,7 @@ export function AssetCard({ asset, onOpen }: AssetCardProps) {
         </Link>
       </h3>
 
-      <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">
+      <ul role="list" className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">
         {asset.tags.map((tag) => (
           <li key={tag}>
             <TagChip tag={tag} to={`/?tag=${encodeURIComponent(tag)}`} />

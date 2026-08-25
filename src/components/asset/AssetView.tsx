@@ -78,7 +78,7 @@ export function AssetView({ asset, compact = false }: AssetViewProps) {
       {badges}
       <p className="m-0 max-w-[64ch] font-mono text-body-lg">{asset.description}</p>
 
-      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+      <ul role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">
         {asset.tags.map((tag) => (
           <li key={tag}>
             <TagChip tag={tag} to={`/?tag=${encodeURIComponent(tag)}`} />

@@ -6,7 +6,6 @@ import { getAssets } from './lib/assets'
 import { Upload } from './pages/Upload'
 import { About } from './pages/About'
 import { NotFound } from './pages/NotFound'
-import { KitchenSink } from './pages/KitchenSink'
 import { AssetDetailPage } from './pages/AssetDetailPage'
 
 
@@ -23,8 +22,6 @@ export default function App() {
           <Route path="/asset/:id" element={<AssetDetailPage />} />
           <Route path="/upload" element={<Upload />} />
           <Route path="/about" element={<About />} />
-          {/* Temporary: primitives reference, unlinked from nav. Removed in step 5. */}
-          <Route path="/kitchen-sink" element={<KitchenSink />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

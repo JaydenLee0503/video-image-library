@@ -26,7 +26,7 @@ export function Header({ assetCount }: HeaderProps) {
         </Link>
 
         <nav aria-label="Main" className="order-3 w-full sm:order-none sm:w-auto">
-          <ul className="flex list-none items-center gap-2 p-0">
+          <ul role="list" className="flex list-none items-center gap-2 p-0">
             {NAV.map((item) => (
               <li key={item.to}>
                 <NavLink

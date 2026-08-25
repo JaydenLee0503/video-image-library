@@ -41,7 +41,10 @@ export function Sticker({
     !onClick && 'shadow-hard',
     className,
   )
-  const style = { transform: rotate ? `rotate(${rotate}deg)` : undefined }
+  // The standalone `rotate` property, not `transform` — an inline transform
+  // would override the .press:active depress and this would be the one control
+  // in the system that doesn't move when pressed.
+  const style = { rotate: rotate ? `${rotate}deg` : undefined }
 
   if (!onClick) {
     return (

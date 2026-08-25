@@ -78,7 +78,7 @@ export function FilterBar({
 
       <div className="mt-line flex flex-wrap items-center gap-3">
         <h2 className="m-0 mr-2 font-display text-display-xs">TAGS</h2>
-        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+        <ul role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">
           {visibleTags.map((tag) => (
             <li key={tag}>
               <TagChip
