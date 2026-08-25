@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { NotebookPage } from '../components/layout/NotebookPage'
 import { getAssets } from '../lib/assets'
+import { buttonClasses } from '../components/ui/buttonClasses'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function About() {
@@ -22,11 +23,12 @@ export function About() {
       <p className="m-0 mt-3 max-w-[62ch] font-mono text-body">
         {total} assets right now — stills and short loops, mostly texture,
         architecture, street and studio work. Every entry carries dimensions,
-        file size, tags and the generation prompt.{' '}
-        <Link to="/" className="text-pen-blue underline">
+        file size, tags and the generation prompt.
+      </p>
+      <p className="m-0 mt-line">
+        <Link to="/" className={buttonClasses({ variant: 'primary' })}>
           Browse the gallery
         </Link>
-        .
       </p>
 
       <h2 className="m-0 mt-line font-display text-display-sm">LICENCE</h2>

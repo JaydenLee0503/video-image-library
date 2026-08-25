@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { NotebookPage } from '../components/layout/NotebookPage'
 import { AssetView } from '../components/asset/AssetView'
 import { Button } from '../components/ui/Button'
+import { buttonClasses } from '../components/ui/buttonClasses'
 import { NotFound } from './NotFound'
 import { filterAssets, getAssetById } from '../lib/assets'
 import { useCopy } from '../lib/useCopy'
@@ -25,12 +26,12 @@ export function AssetDetailPage() {
 
   return (
     <NotebookPage marginNote={`no. ${index + 1}`}>
-      <p className="m-0 font-mono text-body-sm">
-        <Link to="/" className="text-pen-blue underline">
-          Gallery
-        </Link>{' '}
-        / {asset.id}
-      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Link to="/" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+          ← All assets
+        </Link>
+        <span className="font-mono text-body-sm text-ink/70">{asset.id}</span>
+      </div>
 
       <h1 className="m-0 mt-3 font-display text-display-md">{asset.title}</h1>
 
@@ -51,12 +52,24 @@ export function AssetDetailPage() {
         aria-label="Asset navigation"
         className="mt-line flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-ink pt-line"
       >
-        <Link to={`/asset/${previous.id}`} className="max-w-[45%] font-mono text-body text-pen-blue underline">
-          ← {previous.title}
-        </Link>
-        <Link to={`/asset/${next.id}`} className="max-w-[45%] text-right font-mono text-body text-pen-blue underline">
-          {next.title} →
-        </Link>
+        <div className="flex max-w-[48%] flex-col items-start gap-2">
+          <Link
+            to={`/asset/${previous.id}`}
+            className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+          >
+            ← Previous
+          </Link>
+          <span className="font-mono text-body-sm text-ink/70">{previous.title}</span>
+        </div>
+        <div className="flex max-w-[48%] flex-col items-end gap-2">
+          <Link
+            to={`/asset/${next.id}`}
+            className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+          >
+            Next →
+          </Link>
+          <span className="text-right font-mono text-body-sm text-ink/70">{next.title}</span>
+        </div>
       </nav>
     </NotebookPage>
   )

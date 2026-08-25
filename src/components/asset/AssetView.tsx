@@ -7,6 +7,7 @@ import { Badge } from '../ui/Badge'
 import { Tape } from '../ui/Tape'
 import { TagChip } from '../gallery/TagChip'
 import { DownloadButton } from '../ui/DownloadButton'
+import { buttonClasses } from '../ui/buttonClasses'
 import { formatDuration } from '../../lib/format'
 
 interface AssetViewProps {
@@ -60,10 +61,7 @@ export function AssetView({ asset, compact = false }: AssetViewProps) {
           <p className="m-0 font-mono text-body">{asset.description}</p>
           <div className="flex flex-wrap items-center gap-3">
             <DownloadButton asset={asset} />
-            <Link
-              to={`/asset/${asset.id}`}
-              className="font-mono text-body text-pen-blue underline"
-            >
+            <Link to={`/asset/${asset.id}`} className={buttonClasses({ variant: 'secondary' })}>
               Open the full page
             </Link>
           </div>

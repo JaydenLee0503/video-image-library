@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { buttonClasses } from '../ui/buttonClasses'
 
 export function Footer() {
   return (
@@ -12,15 +13,21 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <ul role="list" className="flex list-none flex-col gap-2 p-0 font-mono text-body-sm sm:flex-row sm:gap-6">
+          <ul role="list" className="flex list-none flex-col items-start gap-3 p-0 sm:flex-row">
             <li>
-              <Link to="/" className="text-pen-blue underline">Gallery</Link>
+              <Link to="/" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                Gallery
+              </Link>
             </li>
             <li>
-              <Link to="/upload" className="text-pen-blue underline">Upload</Link>
+              <Link to="/upload" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                Upload
+              </Link>
             </li>
             <li>
-              <Link to="/about" className="text-pen-blue underline">Licence and terms</Link>
+              <Link to="/about" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                Licence
+              </Link>
             </li>
           </ul>
         </nav>
